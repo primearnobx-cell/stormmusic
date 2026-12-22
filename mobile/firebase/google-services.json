@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "770902876595",
+    "project_id": "arnob-music",
+    "storage_bucket": "arnob-music.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:770902876595:android:b90b916d5d1b6fcf496bc6",
+        "android_client_info": {
+          "package_name": "arnob.storm.music"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3AP713U9bYQH83h2tLgfrWNp6oMmp5zM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
