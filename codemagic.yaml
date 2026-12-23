@@ -1,1 +1,44 @@
 
+workflows:
+  storm-music-free-builds:
+    name: STORM MUSIC (APK + Unsigned IPA)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      node: 20.11.1
+      java: 17
+    scripts:
+      - name: Install mobile dependencies
+        script: |
+          cd mobile
+          npm install
+      - name: Prebuild Android & iOS
+        script: |
+          cd mobile
+          npx expo prebuild --no-install
+      - name: Build Android APK
+        script: |
+          cd mobile/android
+          ./gradlew assembleRelease
+      - name: Install CocoaPods & Build Unsigned iOS IPA
+        script: |
+          cd mobile/ios
+          pod install
+          WORKSPACE=$(ls -d *.xcworkspace | head -n 1)
+          SCHEME="${WORKSPACE%.xcworkspace}"
+          xcodebuild \
+            -workspace "$WORKSPACE" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+          mkdir -p Payload
+          APP_PATH=$(ls -d build/Build/Products/Release-iphoneos/*.app | head -n 1)
+          cp -R "$APP_PATH" Payload/
+          zip -r ../../STORM_MUSIC_unsigned.ipa Payload
+    artifacts:
+      - mobile/android/app/build/outputs/apk/release/app-release.apk
+      - STORM_MUSIC_unsigned.ipa
